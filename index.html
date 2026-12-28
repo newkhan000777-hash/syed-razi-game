@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Syed Razi — Math &amp; Tenses Arena</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- 3D Neon Lightning Background Canvas -->
+  <canvas id="bg3d"></canvas>
+
+  <div class="app-shell">
+    <!-- Side / Top Glowing Brand Panel -->
+    <aside class="brand-panel">
+      <div class="brand-badge">
+        <div class="brand-crown">⚡👑⚡</div>
+        <div class="brand-title">Syed Razi</div>
+        <div class="brand-sub">Class 6 • Math &amp; Tenses Pro</div>
+      </div>
+
+      <div class="side-controls">
+        <button id="btnMusic" class="ctrl-btn active" title="Background Tune">🎵 <span>Tune</span></button>
+        <button id="btnSfx" class="ctrl-btn active" title="Claps & SFX">👏 <span>SFX</span></button>
+        <button id="btnLang" class="ctrl-btn active" title="Roman Urdu Help">🇵🇰 <span>Urdu</span></button>
+        <button id="btnSideTrophies" class="ctrl-btn" title="Report & Inam">🏅 <span>Inam</span></button>
+      </div>
+
+      <div class="side-mini-summary">
+        <div class="mini-row"><span>⏱ Time</span><strong id="sideTime">00:00</strong></div>
+        <div class="mini-row ok"><span>✅ Sahi</span><strong id="sideCorrect">0</strong></div>
+        <div class="mini-row bad"><span>❌ Ghalat</span><strong id="sideWrong">0</strong></div>
+        <div class="mini-row gold"><span>⭐ Stars</span><strong id="sideStars">0</strong></div>
+        <div class="mini-row cyan"><span>⚡ Score</span><strong id="sideScore">0</strong></div>
+      </div>
+
+      <button id="btnHomeSide" class="home-pill" hidden>🏠 Arena Menu</button>
+    </aside>
+
+    <!-- Main Game Content Area -->
+    <main class="main-area">
+      <!-- Live Compact HUD Bar -->
+      <header class="hud-bar">
+        <div class="hud-pill">⏱ <span id="statTime">00:00</span></div>
+        <div class="hud-pill ok">✅ <span id="statCorrect">0</span></div>
+        <div class="hud-pill bad">❌ <span id="statWrong">0</span></div>
+        <div class="hud-pill gold">⭐ <span id="statStars">0</span></div>
+        <div class="hud-pill cyan">⚡ <span id="statScore">0</span></div>
+        <div class="hud-pill fire">🔥 <span id="statStreak">0</span></div>
+      </header>
+
+      <!-- SCREEN 1: HOME / TRACKS -->
+      <section id="screenHome" class="screen active">
+        <div class="hero-card">
+          <div class="hero-tag">⚡ 3D GENIUS CHAMPIONSHIP</div>
+          <h1>Solve Fast &amp; Become a <span class="neon-text">Math &amp; Tenses Pro!</span></h1>
+          <p class="hero-sub">
+            Class 6 Full 14-Chapter Math (10 Levels) + Complete Present, Past &amp; Future Tenses
+            <br /><span class="ur-line">Live diagrams, timelines, Roman Urdu samajh, claps, stars aur inam!</span>
+          </p>
+
+          <div class="mastery-wrap">
+            <div class="mastery-head">
+              <span>Overall Genius Power</span>
+              <span id="homeMasteryText">0%</span>
+            </div>
+            <div class="progress-track">
+              <div id="homeMasteryFill" class="progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="hero-actions">
+            <button id="btnQuickMix" class="btn-primary glow-btn">⚡ Grand Mix Challenge</button>
+            <button id="btnOpenTrophies" class="btn-secondary">🏆 Trophies &amp; Report Card</button>
+          </div>
+        </div>
+
+        <div class="section-heading">🚀 Choose Your Arena</div>
+        <div id="subjectGrid" class="subject-grid"></div>
+      </section>
+
+      <!-- SCREEN 2: LEVEL SELECT -->
+      <section id="screenLevels" class="screen">
+        <div class="top-nav-row">
+          <button id="btnBackHome" class="btn-back">⬅ Back</button>
+          <div id="levelSubjectTitle" class="page-title">Arena</div>
+        </div>
+        <div id="levelSubjectSummary" class="subject-summary-bar"></div>
+        <div id="levelGrid" class="level-grid"></div>
+      </section>
+
+      <!-- SCREEN 3: GAMEPLAY -->
+      <section id="screenPlay" class="screen">
+        <div class="play-header">
+          <button id="btnQuitPlay" class="btn-back small">⬅ Exit</button>
+          <div class="play-meta">
+            <span id="playModeTag" class="mode-tag">⚡ PRO CHALLENGE</span>
+            <span id="playLevelName" class="level-tag">Level 1</span>
+          </div>
+          <div id="playCounter" class="q-counter">1 / 7</div>
+        </div>
+
+        <div class="progress-track thin">
+          <div id="playProgressFill" class="progress-fill"></div>
+        </div>
+
+        <!-- Animated Action Strip -->
+        <div id="actionStrip" class="action-strip">
+          <div class="track-glow"></div>
+          <div id="actionActor" class="action-actor">🚀</div>
+          <div id="actionBanner" class="action-banner">READY!</div>
+        </div>
+
+        <!-- Visual Stage + Question Card -->
+        <div class="play-card">
+          <div id="visualStage" class="visual-stage"></div>
+
+          <div class="question-block">
+            <div class="q-top-row">
+              <span id="revisionBadge" class="revision-badge" hidden>🔁 BONUS REVISION</span>
+              <span id="chapterBadge" class="chapter-badge">Chapter</span>
+              <button id="btnSpeak" class="speak-btn" title="Listen in English">🔊 Suno</button>
+            </div>
+            <h2 id="questionText" class="q-text">Loading...</h2>
+            <p id="questionUrdu" class="q-urdu"></p>
+          </div>
+
+          <!-- MCQ Options -->
+          <div id="mcqContainer" class="options-grid"></div>
+
+          <!-- Sentence Builder (for Tenses) -->
+          <div id="sentenceContainer" class="sentence-builder" hidden>
+            <div class="sb-label">Tap words in correct order:</div>
+            <div id="sbAnswer" class="sb-answer"></div>
+            <div id="sbBank" class="sb-bank"></div>
+            <div class="sb-actions">
+              <button id="btnSbClear" class="btn-secondary small">🔄 Clear</button>
+              <button id="btnSbCheck" class="btn-primary small">✅ Check Sentence</button>
+            </div>
+          </div>
+
+          <!-- Instant Educational Feedback -->
+          <div id="feedbackBox" class="feedback-box" hidden>
+            <div id="fbTitle" class="fb-title"></div>
+            <div id="fbCorrect" class="fb-correct"></div>
+            <div id="fbFact" class="fb-fact"></div>
+            <button id="btnNextQ" class="btn-primary glow-btn full">Agla Sawal ➜</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 4: LEVEL SUMMARY -->
+      <section id="screenSummary" class="screen">
+        <div class="summary-card">
+          <div class="sum-ribbon" id="sumRibbon">LEVEL COMPLETE!</div>
+          <h2 id="sumTitle" class="sum-title">Shabash Genius!</h2>
+          <div id="sumStars" class="sum-stars">⭐⭐⭐</div>
+          <div id="sumReward" class="sum-reward"></div>
+
+          <div class="sum-stats-grid">
+            <div class="sum-stat ok"><span>✅ Sahi</span><strong id="sumCorrect">0</strong></div>
+            <div class="sum-stat bad"><span>❌ Ghalat</span><strong id="sumWrong">0</strong></div>
+            <div class="sum-stat cyan"><span>🎯 Accuracy</span><strong id="sumAcc">0%</strong></div>
+            <div class="sum-stat gold"><span>⏱ Time</span><strong id="sumTime">0s</strong></div>
+            <div class="sum-stat fire"><span>🔥 Best Streak</span><strong id="sumStreak">0</strong></div>
+            <div class="sum-stat purple"><span>⚡ Points</span><strong id="sumPoints">+0</strong></div>
+          </div>
+
+          <div id="sumRevisedNote" class="sum-note"></div>
+
+          <div class="sum-actions">
+            <button id="btnSumReplay" class="btn-secondary">🔁 Replay</button>
+            <button id="btnSumNext" class="btn-primary glow-btn">Next Level ➜</button>
+            <button id="btnSumHome" class="btn-secondary">🏠 Arena Menu</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- SCREEN 5: TROPHIES & REPORT CARD -->
+      <section id="screenTrophies" class="screen">
+        <div class="top-nav-row">
+          <button id="btnBackTrophies" class="btn-back">⬅ Back</button>
+          <div class="page-title">🏆 Inam &amp; Report Card</div>
+        </div>
+
+        <div class="report-summary-grid" id="reportTotals"></div>
+
+        <div class="section-heading">📊 Arena Mastery</div>
+        <div id="subjectReportList" class="subject-report-list"></div>
+
+        <div class="section-heading">🎁 Earned Badges &amp; Trophies</div>
+        <div id="trophyGrid" class="trophy-grid"></div>
+
+        <div class="reset-zone">
+          <button id="btnResetProgress" class="btn-danger-ghost">↺ Reset All Progress</button>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- Scripts loaded in clean modular order -->
+  <script src="audio.js"></script>
+  <script src="visuals.js"></script>
+  <script src="levels.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>
